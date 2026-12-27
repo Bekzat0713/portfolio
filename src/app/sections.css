@@ -139,9 +139,23 @@
   transform: translate(3px, -3px);
   color: var(--blue);
 }
-.work-link:hover img,
-.work-link:focus-visible img {
-  transform: scale(1.04);
+.work-loop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0;
+}
+.work-loop[data-playing] {
+  opacity: 1;
+  transition: opacity 120ms ease-out;
+}
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .work-link:not([data-loop]):is(:hover, :focus-visible) img {
+    transform: scale(1.04);
+  }
 }
 .hero:has(~ #work .work-link:focus) .featured-media {
   view-transition-name: none;

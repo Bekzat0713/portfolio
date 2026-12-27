@@ -1,7 +1,7 @@
 import type { Project } from '@/types/portfolio'
 export type Preview = Pick<
   Project,
-  'slug' | 'title' | 'shortTitle' | 'coverImage' | 'category' | 'group' | 'status'
+  'slug' | 'title' | 'shortTitle' | 'coverImage' | 'coverLoop' | 'category' | 'group' | 'status'
 >
 
 export function Cover({ project: p, priority = false }: { project: Preview; priority?: boolean }) {

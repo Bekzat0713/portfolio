@@ -15,6 +15,7 @@ export interface Project {
   role?: string
   technologies?: string[]
   coverImage?: string
+  coverLoop?: string
   logo?: string
   screenshots?: Media[]
   mobileScreenshots?: Media[]
