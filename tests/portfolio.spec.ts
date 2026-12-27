@@ -57,6 +57,31 @@ test('hero composition at all target widths', async ({ page }) => {
   expect(errors).toEqual([])
 })
 
+test('project cards use the full set of studio covers within the image budget', async ({
+  page,
+  request,
+}) => {
+  const sharp = (await import('sharp')).default
+  await page.goto('/?capture=1#work')
+  const covers = page.locator('.works .cover')
+  await expect(covers).toHaveCount(slug.length)
+  await expect(covers.locator('span')).toHaveCount(0)
+  for (const [index, project] of slug.entries()) {
+    const folder = project === 'novatech-nexus' ? 'novatech' : project
+    const path = `/images/projects/${folder}/main.webp`
+    await expect(covers.nth(index).locator('img')).toHaveAttribute('src', path)
+    const response = await request.get(path)
+    expect(response.ok(), path).toBe(true)
+    const file = await response.body()
+    expect(file.length, path).toBeLessThanOrEqual(250000)
+    expect(await sharp(file).metadata(), path).toMatchObject({
+      width: 1600,
+      height: 1000,
+      format: 'webp',
+    })
+  }
+})
+
 test('carousel, case navigation and project filters', async ({ page }) => {
   await page.goto('/?capture=1')
   const link = page.locator('.project-link')
