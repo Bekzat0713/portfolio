@@ -1,3 +1,5 @@
+import { strip } from './strip'
+
 export const palettes = [
   { title: 'Cobalt', paper: '#164bff', ink: '#08143c', accent: '#fffef4' },
   { title: 'Bone', paper: '#efece3', ink: '#161617', accent: '#164bff' },
@@ -6,10 +8,11 @@ export const palettes = [
 ]
 export const width = 1200,
   height = 1500
+export const stripWidth = 2
 export type Style = { text: string; palette: number; wave: number }
 
 // Cache the typesetting. Only the positions of the strips change each frame.
-export function typeset(style: Style) {
+export function typeset(style: Pick<Style, 'text' | 'palette'>) {
   const buffer = document.createElement('canvas')
   buffer.width = width
   buffer.height = height + 500
@@ -47,18 +50,24 @@ export function paint(
   const { paper, ink } = palettes[style.palette]
   ctx.fillStyle = paper
   ctx.fillRect(0, 0, width, height)
-  const bend = style.wave / 100
   ctx.save()
   ctx.beginPath()
   ctx.rect(0, 110, width, height - 220)
   ctx.clip()
-  for (let x = 0; x < width; x += 2) {
-    const u = x / width
-    const angle = phase + u * 5.9
-    const shift = bend * (Math.sin(angle) * 156 + Math.cos(angle * 2 + 0.3) * 34)
-    const stretch = 1 + bend * 0.2 * Math.cos(angle)
+  for (let x = 0; x < width; x += stripWidth) {
+    const { shift, stretch } = strip(x / width, phase, style.wave)
     const h = buffer.height * stretch
-    ctx.drawImage(buffer, x, 0, 2, buffer.height, x, (height - h) / 2 + shift, 2, h)
+    ctx.drawImage(
+      buffer,
+      x,
+      0,
+      stripWidth,
+      buffer.height,
+      x,
+      (height - h) / 2 + shift,
+      stripWidth,
+      h,
+    )
   }
   ctx.restore()
   ctx.fillStyle = ink

@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { experiments } from '@/content/experiments'
 import { Playground } from '@/components/lab/Playground'
@@ -11,6 +13,7 @@ export const metadata = seo(
 )
 
 export default function LabPage() {
+  const source = readFileSync(join(process.cwd(), 'src/components/lab/strip.ts'), 'utf8')
   return (
     <article className="shell article studio">
       <a className="back label" href="/#lab">
@@ -30,7 +33,7 @@ export default function LabPage() {
             <p>{item.description}</p>
           </div>
           {item.image && <Gallery items={[item.image]} />}
-          {item.demo === 'type-echo' && <Playground />}
+          {item.demo === 'type-echo' && <Playground source={source.trim()} />}
           <TextRow label="Built with">{item.technology.join(' / ')}</TextRow>
           <TextRow label="Observation">{item.lessons}</TextRow>
           <div className="actions">

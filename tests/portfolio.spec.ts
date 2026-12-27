@@ -184,6 +184,36 @@ test('Type Echo creates a custom 1200 by 1500 PNG', async ({ page }) => {
   await expect(page.locator('output')).toHaveText('66%')
 })
 
+test('inspect a frozen strip and export the exact frame without guides', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/?capture=1#lab')
+  await page.getByRole('link', { name: 'Inspect motion' }).click()
+  const canvas = page.locator('.poster canvas')
+  const pixels = () => canvas.evaluate((el) => (el as HTMLCanvasElement).toDataURL())
+  await expect(page.locator('.strip-guides')).toBeVisible()
+  const save = page.getByRole('button', { name: 'Save poster as PNG' })
+  await expect(save).toBeEnabled()
+  const initial = await pixels()
+  await page.locator('#strip-x').press('Home')
+  await expect(page.locator('.strip-values dd')).toHaveText(['21.4 px', '1.132×'])
+  expect((await pixels()) === initial).toBe(true)
+  await page.locator('#phase').press('ArrowRight')
+  await expect.poll(async () => (await pixels()) === initial).toBe(false)
+  await page.locator('#bend').press('Home')
+  await expect(page.locator('.strip-values dd')).toHaveText(['0.0 px', '1.000×'])
+  await page.getByText('View TypeScript').click()
+  await expect(page.locator('.inspector code')).toContainText('export function strip')
+  await page.setViewportSize({ width: 320, height: 710 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+  const download = page.waitForEvent('download')
+  await save.click()
+  const png = await readFile(await (await download).path())
+  await page.getByRole('button', { name: 'Edit poster' }).click()
+  await expect(page.locator('.strip-guides')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeVisible()
+  expect(png.toString('base64') === (await pixels()).split(',')[1]).toBe(true)
+})
+
 test('reduced motion holds the ribbon and poster still', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
@@ -221,6 +251,7 @@ test('WCAG A and AA automated checks', async ({ page }) => {
     '/?capture=1',
     '/work/gbn',
     '/lab?capture=1',
+    '/lab?inspect=1',
     '/field-notes/codex-meetup-2026',
   ]) {
     await page.goto(path)
