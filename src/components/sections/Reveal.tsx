@@ -39,7 +39,7 @@ export function Reveal() {
       .querySelectorAll('.section h2,.bio,.work-link,.notes>a')
       .forEach((el) => observer.observe(el))
     const tracked = Array.from(
-      document.querySelectorAll<HTMLElement>('.about,.lab,.contact,.works'),
+      document.querySelectorAll<HTMLElement>('.about,.contact,.works'),
     )
     let frame = 0
     function update() {

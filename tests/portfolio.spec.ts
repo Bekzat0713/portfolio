@@ -187,7 +187,9 @@ test('Type Echo creates a custom 1200 by 1500 PNG', async ({ page }) => {
 test('inspect a frozen strip and export the exact frame without guides', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/?capture=1#lab')
-  await page.getByRole('link', { name: 'Inspect motion' }).click()
+  await page.getByRole('link', { name: 'Type Echo', exact: true }).click()
+  await expect(page).toHaveURL(/lab#echo/)
+  await page.getByRole('button', { name: 'Inspect motion' }).click()
   const canvas = page.locator('.poster canvas')
   const pixels = () => canvas.evaluate((el) => (el as HTMLCanvasElement).toDataURL())
   await expect(page.locator('.strip-guides')).toBeVisible()
@@ -223,7 +225,7 @@ test('reduced motion holds the ribbon and poster still', async ({ page }) => {
   const before = await snapshot()
   await page.waitForTimeout(350)
   expect((await snapshot()) === before).toBe(true)
-  await page.locator('.lab .cta').click()
+  await page.getByRole('link', { name: 'Type Echo', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Play' })).toBeVisible()
 })
 

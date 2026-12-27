@@ -5,6 +5,7 @@
 @import './sections.css';
 @import './meeting.css';
 @import './edition.css';
+@import './code-lab.css';
 
 @font-face {
   font-family: Inter;

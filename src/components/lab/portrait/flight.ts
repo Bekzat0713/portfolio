@@ -8,6 +8,7 @@ export type Phase =
   | 'loading'
   | 'mirror'
   | 'countdown'
+  | 'developing'
   | 'shot'
   | 'flight'
   | 'reading'

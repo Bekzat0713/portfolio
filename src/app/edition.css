@@ -173,34 +173,6 @@
 .journey .chapters {
   margin-top: 1.5vw;
 }
-.lab {
-  background: #1749f9;
-  color: white;
-}
-.lab .eyebrow:before,
-.lab .cta span {
-  background: var(--fg);
-}
-.lab .cta span {
-  color: var(--blue);
-}
-.lab .display b {
-  color: var(--bg);
-}
-.lab .lab-print {
-  color: transparent;
-  -webkit-text-stroke-color: #fff;
-  --travel: calc((0.5 - var(--scroll, 0.5)) * 1.1em);
-}
-.lab .lab-print span:nth-child(even) {
-  translate: calc(0.4em + var(--travel)) 0;
-}
-.lab .lab-print span:nth-child(odd) {
-  translate: calc(-1 * var(--travel)) 0;
-}
-.lab .lab-print span:nth-child(3) {
-  color: #fff;
-}
 .notes > a.grid12 {
   position: relative;
   background: #e9e9e2;
