@@ -11,7 +11,7 @@ export function About() {
   return (
     <section className="shell section about grid12" id="about">
       <div>
-        <div className="label eyebrow">Independent digital builder</div>
+        <div className="label eyebrow">Frontend developer</div>
         <h2 className="display">
           Beyond
           <br /> the code<b>.</b>
@@ -52,7 +52,6 @@ export function Education() {
         <div className="grid12" key={e.title}>
           <h3>{e.title}</h3>
           <div>
-            <p>{e.type}</p>
             <p>{e.organization}</p>
             {e.period && <p>{e.period}</p>}
           </div>

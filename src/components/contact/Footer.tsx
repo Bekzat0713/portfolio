@@ -21,41 +21,36 @@ function Socials() {
   ))
 }
 export function Footer() {
-  const href = contact.email ? 'mailto:' + contact.email : socials[0]?.[1]
   return (
     <>
       <section className="contact" id="contact">
         <Trace />
         <div className="shell section">
-          <div className="between">
-            <h2 className="display">
-              Let’s build
-              <br />
-              something<b>.</b>
-            </h2>
-            {href ? (
-              <a href={href} aria-label="Get in touch" className="contact-arrow">
-                <ArrowUpRight />
-              </a>
-            ) : null}
-          </div>
+          <h2 className="display">
+            Let’s build
+            <br />
+            something<b>.</b>
+          </h2>
           <p className="lead">
-            Met me at an event? Turn our conversation into a poster you can take home.
+            I’m open to software engineering and frontend internships. Email me or download my CV.
           </p>
-          <Connect print />
           <div className="actions">
             {contact.email && (
               <>
-                <a href={href}>{contact.email}</a>
+                <a href={'mailto:' + contact.email}>{contact.email}</a>
                 <CopyEmail email={contact.email} />
               </>
             )}
-            <Socials />
             {asset(contact.cv) && (
               <a href={contact.cv} download>
                 Download CV <Download size={18} />
               </a>
             )}
+            <Socials />
+          </div>
+          <div className="poster-invite">
+            <p>Met me at an event? Turn our conversation into a poster.</p>
+            <Connect print />
           </div>
         </div>
       </section>

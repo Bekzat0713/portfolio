@@ -24,7 +24,7 @@ npm test
 npm start
 ```
 
-Tests use local Chrome and launch the production server on 127.0.0.1:3027. Set `CHANNEL=msedge` for installed Edge or `CHANNEL=chromium` with Playwright Chromium installed. Set `BASE_URL` to test an already running local instance. The suite targets the shipped content, including the four original slugs and absent contact and video assets. Update these expectations when adding content.
+Tests use local Chrome and launch the production server on 127.0.0.1:3027. Set `CHANNEL=msedge` for installed Edge or `CHANNEL=chromium` with Playwright Chromium installed. Set `BASE_URL` to test an already running local instance. The suite targets the shipped content, including project slugs, contact links and the CV assets. Update these expectations when adding content.
 
 Run `npm run capture` with a local server running and `BASE_URL` pointing to it (default http://127.0.0.1:3016). This refreshes the JPEGs in screenshots and public/preview.png. The social preview is a browser screenshot and is never used to render the hero. Run `npm run format` for Prettier.
 

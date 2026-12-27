@@ -4,13 +4,14 @@ export const profile = {
   year: 2026,
   location: 'Kuala Lumpur, Malaysia',
   shortLocation: 'Kuala Lumpur, MY',
+  role: 'Frontend developer & software engineering student',
   exploring: 'AI-assisted development',
   portrait: '/images/profile/portrait-original.jpeg',
   useOriginalMask: true,
   bio: [
-    'I’m Bekzat, an independent digital builder from Kazakhstan, now based in Kuala Lumpur, Malaysia.',
-    'I meet people at tech events and often leave with a question. What could we build together? That curiosity is behind Global Business Network, a platform I’m developing to help businesses find partners across borders.',
-    'I’m learning software engineering by building things. I use AI coding agents, read the changes they suggest and test my understanding in small experiments.',
+    'I’m Bekzat, a frontend developer and software engineering student from Kazakhstan, based in Kuala Lumpur.',
+    'I founded KazYouthDiplomacy, a student career platform that reached 2,200+ users and 200+ active subscriptions. I also build websites for clients, and I’m developing Global Business Network to help companies find partners across borders.',
+    'I work mainly with React, Next.js, TypeScript and Node.js. I use AI coding agents, and I review and test the code I ship. I’m looking for a software engineering or frontend internship.',
   ],
 }
 export const fullName = profile.first + ' ' + profile.last

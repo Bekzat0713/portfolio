@@ -45,9 +45,11 @@ export function Hero({ items }: { items: Preview[] }) {
           </div>
           <div className="hero-description">
             <p className="enter">
-              Building at the intersection of
+              Frontend developer &amp; software
               <br />
-              business, AI and technology.
+              engineering student.
+              <br />
+              Open to internships.
             </p>
             <a className="cta enter" href="#work">
               <span>

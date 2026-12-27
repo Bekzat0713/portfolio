@@ -1,19 +1,17 @@
 export const toolkit = {
-  Development: ['JavaScript', 'React', 'Python', 'Git', 'GitHub', 'VS Code'],
-  'AI-assisted development': ['OpenAI Codex', 'Claude Code', 'AI Coding Agents'],
-  'Data and analytics': ['R', 'RStudio', 'Excel', 'Power BI'],
-  'Creative technology': [
-    'Digital Branding',
-    'Motion Design',
-    'Product Visualization',
-    'UI/UX Exploration',
-  ],
-  'Currently learning': [
+  Frontend: [
+    'JavaScript',
     'TypeScript',
-    'Software Architecture',
-    'Backend Development',
-    'API Development',
-    'Testing',
-    'AI Engineering',
+    'React',
+    'Next.js',
+    'Redux',
+    'Zustand',
+    'Tailwind CSS',
+    'Three.js',
+    'GSAP',
   ],
+  'Backend and tools': ['Node.js', 'Express', 'PostgreSQL', 'REST APIs', 'Git', 'GitHub', 'Vercel'],
+  'AI development': ['OpenAI API', 'Function calling', 'Claude Code', 'OpenAI Codex'],
+  'Data and analytics': ['Python', 'R', 'Excel', 'Power BI'],
+  'Creative technology': ['Motion Design', 'AI Video', 'Digital Branding', 'Product Visualization'],
 }

@@ -67,7 +67,7 @@ export default function MeetingCard({ print }: { print: boolean }) {
         </div>
         <h2>{fullName}</h2>
         <div className="card-role">
-          Independent digital builder
+          {profile.role}
           <br />
           {profile.shortLocation}
         </div>

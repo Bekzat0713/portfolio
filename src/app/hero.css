@@ -134,7 +134,7 @@ h1 {
   height: min(98%, 59cqw);
   aspect-ratio: 5/8;
   transform: translate(calc(-50% + var(--x, 0) * 7px), calc(var(--y, 0) * 6px));
-  mask-image: linear-gradient(black 71%, #000a 83%, transparent 99%);
+  mask-image: linear-gradient(black 62%, #000a 73%, transparent 81%);
 }
 .portrait-art {
   width: 100%;
@@ -570,7 +570,7 @@ h1 {
     bottom: 0;
     left: 52%;
     height: 100%;
-    mask-image: linear-gradient(#000 70%, transparent 96%);
+    mask-image: linear-gradient(#000 62%, transparent 81%);
   }
   .ribbon {
     left: 50%;

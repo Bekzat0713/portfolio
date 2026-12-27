@@ -22,7 +22,7 @@ export function vCard(url: string) {
       'VERSION:3.0',
       'N:' + escapeText(profile.last) + ';' + escapeText(profile.first) + ';;;',
       'FN:' + escapeText(fullName),
-      'TITLE:Independent digital builder',
+      'TITLE:' + escapeText(profile.role),
       'NOTE:' + escapeText('Beyond the Code · ' + profile.location),
       contact.email && 'EMAIL;TYPE=INTERNET:' + contact.email,
       ...[url, contact.linkedin, contact.github, contact.instagram]
@@ -121,7 +121,7 @@ export function drawPrint(
   c.fillStyle = ink
   c.font = '400 90px Anton, Impact, sans-serif'
   c.fillText(fullName.toUpperCase(), 56, 1186, 672)
-  label('INDEPENDENT DIGITAL BUILDER', 60, 1263, 670, 32)
+  label('FRONTEND DEVELOPER', 60, 1263, 670, 32)
   label(profile.location, 60, 1322, 665, 32)
   c.fillRect(60, 1370, 658, 2)
   label(url ? new URL(url).hostname : contact.email || 'SCAN TO SAVE CONTACT', 60, 1446, 665, 33)

@@ -3,7 +3,16 @@ import jsQR from 'jsqr'
 import { test, expect } from '@playwright/test'
 import { AxeBuilder } from '@axe-core/playwright'
 
-const slug = ['gbn', 'kazyouthdiplomacy', 'pair-global', 'novatech-nexus']
+const slug = [
+  'kazyouthdiplomacy',
+  'virtual-eyewear-try-on',
+  'kaspisteklo',
+  'furne-kl',
+  'gbn',
+  'primeglass',
+  'novatech-nexus',
+  'pair-global',
+]
 test('hero composition at all target widths', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
@@ -52,31 +61,31 @@ test('carousel, case navigation and project filters', async ({ page }) => {
   await page.goto('/?capture=1')
   const link = page.locator('.project-link')
   const next = page.getByRole('button', { name: 'Next project' })
-  await expect(link).toHaveAttribute('href', '/work/gbn')
-  await next.click()
   await expect(link).toHaveAttribute('href', '/work/kazyouthdiplomacy')
+  await next.click()
+  await expect(link).toHaveAttribute('href', '/work/kaspisteklo')
   await next.press('ArrowRight')
-  await expect(link).toHaveAttribute('href', '/work/pair-global')
+  await expect(link).toHaveAttribute('href', '/work/furne-kl')
   await next.press('ArrowLeft')
   await page.getByRole('button', { name: 'Previous project' }).click()
   await link.click()
-  await expect(page).toHaveURL(/work\/gbn/)
+  await expect(page).toHaveURL(/work\/kazyouthdiplomacy/)
   await expect(page.locator('video')).toHaveCount(0)
   await page.locator('.next-work').click()
-  await expect(page).toHaveURL(/kazyouthdiplomacy/)
+  await expect(page).toHaveURL(/virtual-eyewear-try-on/)
   await page.goto('/?capture=1#work')
   await page.getByRole('button', { name: 'Academic' }).click()
   await expect(page.locator('.work-link')).toHaveCount(1)
   await expect(page.locator('.work-link')).toContainText('NovaTech')
   await page.getByRole('button', { name: 'Client work' }).click()
-  await expect(page.locator('.work-link h3')).toHaveText([/KaspiSteklo/, /PrimeGlass/, /furne\.kl/])
-  await expect(page.locator('.work-link p')).toHaveText([/Sold/, /Sold/, /Sold/])
-  await page.getByRole('link', { name: /furne\.kl.*Sold/ }).click()
+  await expect(page.locator('.work-link h3')).toHaveText([/KaspiSteklo/, /furne\.kl/, /PrimeGlass/])
+  await expect(page.locator('.work-link p')).toHaveText(Array(3).fill(/Client project/))
+  await page.getByRole('link', { name: /furne\.kl.*Client project/ }).click()
   await expect(page).toHaveURL(/\/work\/furne-kl$/)
-  await expect(page.locator('.case-head .label')).toContainText('Sold')
+  await expect(page.locator('.case-head .label')).toContainText('Client project')
   await page.goto('/?capture=1#work')
   await page.getByRole('button', { name: 'All' }).click()
-  await expect(page.locator('.work-link')).toHaveCount(7)
+  await expect(page.locator('.work-link')).toHaveCount(8)
 })
 
 test('mobile menu, swipe, timeline and toolkit', async ({ page }) => {
@@ -95,21 +104,22 @@ test('mobile menu, swipe, timeline and toolkit', async ({ page }) => {
     el.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, touches: [touch(240)] }))
     el.dispatchEvent(new TouchEvent('touchend', { bubbles: true, changedTouches: [touch(60)] }))
   })
-  await expect(link).toHaveAttribute('href', '/work/kazyouthdiplomacy')
+  await expect(link).toHaveAttribute('href', '/work/kaspisteklo')
   await page.getByRole('button', { name: 'Open menu' }).click()
   await page.getByRole('link', { name: 'About', exact: true }).click()
   await expect(page.locator('#about')).toBeInViewport()
   await page.getByRole('link', { name: /Jump to Malaysia/ }).click()
   await expect(page.locator('#chapter-02')).toBeInViewport()
   await page.locator('summary').last().click()
-  await expect(page.getByText('TypeScript', { exact: true })).toBeVisible()
+  await expect(page.getByText('Motion Design', { exact: true })).toBeVisible()
   await page.getByText('Let’s connect').click()
   await expect(page.getByRole('dialog')).toBeVisible()
   await expect(page.locator('.card-face canvas')).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog')).toBeHidden()
   await expect(page.locator('.connect')).toBeFocused()
-  await expect(page.locator('a[download],a[href^="mailto:"]')).toHaveCount(0)
+  await expect(page.locator('#contact a[href^="mailto:"]').first()).toBeVisible()
+  await expect(page.locator('#contact a[download]')).toHaveAttribute('href', '/documents/cv.pdf')
 })
 
 test('intro can be skipped and only plays once, live ribbon renders', async ({ page }) => {
@@ -174,7 +184,7 @@ test('public routes, metadata, assets and unpublished routes', async ({ page, re
     await page.evaluate(() => document.fonts.ready)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
   }
-  for (const path of ['/preview.png', '/robots.txt', '/sitemap.xml'])
+  for (const path of ['/preview.png', '/robots.txt', '/sitemap.xml', '/documents/cv.pdf'])
     expect((await request.get(path)).status()).toBe(200)
   for (const path of ['/work/ai-agent', '/field-notes/unpublished'])
     expect((await request.get(path)).status()).toBe(404)
@@ -234,6 +244,7 @@ test('save the contact and scan the exported meeting poster from either entry po
   await dialog.getByRole('button', { name: 'Save contact' }).click()
   const card = await readFile(await (await file).path(), 'utf8')
   expect(card).toContain('FN:Bekzat Muftakhiden')
+  expect(card).toContain('EMAIL;TYPE=INTERNET:bmuftahiden@gmail.com')
   expect(card).not.toMatch(/localhost|127\.0\.0\.1/)
   const screen = await sharp(await dialog.locator('canvas').screenshot())
     .ensureAlpha()
