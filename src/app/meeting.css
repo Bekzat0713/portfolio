@@ -1,0 +1,234 @@
+body:has(.meeting[open]) {
+  overflow: hidden;
+}
+.meeting {
+  background: transparent;
+  color: var(--fg);
+  margin: auto;
+  padding: 0;
+  max-width: calc(100vw - 28px);
+  max-height: calc(100dvh - 30px);
+  overscroll-behavior: contain;
+  border: 0;
+}
+.meeting::backdrop {
+  background: #020308d9;
+  backdrop-filter: blur(10px);
+}
+.meeting-inner {
+  position: relative;
+  background: var(--panel);
+  padding: 14px;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+.meeting[open] {
+  animation: deal 0.55s var(--ease);
+}
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: perspective(950px) translateY(36px) rotateX(12deg) rotateZ(-4deg) scale(0.86);
+  }
+}
+.close-card {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: #090a10;
+  border-radius: 50%;
+  color: white;
+}
+.scanning {
+  width: min(380px, calc(100vw - 60px));
+}
+.card-face {
+  background: #1749f9;
+  padding: 24px 10px 20px;
+  position: relative;
+  text-align: center;
+  overflow: hidden;
+  --period: white;
+  color: white;
+}
+.card-face:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-radial-gradient(
+    ellipse at 120% 65%,
+    transparent 0 7px,
+    #90caff42 7.5px 8px
+  );
+  mask-image: linear-gradient(90deg, black, transparent 37%, transparent 63%, black);
+}
+.card-face > * {
+  position: relative;
+}
+.card-face .between {
+  padding: 0 4% 20px;
+  justify-content: start;
+  gap: 16px;
+}
+.card-face .mark {
+  width: 56px;
+}
+.card-face h2 {
+  font: 400 clamp(25px, 7.6vw, 38px)/1.12 var(--display);
+  text-transform: uppercase;
+}
+.card-role {
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 1.4;
+  margin: 10px 0 20px;
+}
+.card-face canvas {
+  margin: 0 auto;
+  max-width: 88%;
+  background: white;
+}
+.card-face p.label {
+  font: 400 12px/1.4 var(--mono);
+  color: white;
+  margin: 17px 0 0;
+  letter-spacing: 0.07em;
+}
+.pass-actions {
+  display: grid;
+  gap: 4px;
+  margin-top: 14px;
+}
+.meeting :is(.pass-actions button, .pass-actions a, .save-card, .editor-head button),
+.print-open {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  min-height: 46px;
+  font-size: 15px;
+  font-weight: 540;
+  letter-spacing: -0.024em;
+}
+.save-card {
+  width: 100%;
+  background: var(--fg);
+  color: #090a10;
+}
+.save-card:hover {
+  background: #cad7ff;
+}
+.save-card:disabled {
+  opacity: 0.5;
+}
+.editing {
+  width: min(800px, calc(100vw - 62px));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 5%;
+  padding: 8px 20px 20px;
+  align-items: center;
+}
+.editor-head {
+  grid-column: 1/-1;
+}
+.print-preview {
+  width: 100%;
+  height: auto;
+}
+.print-form h2 {
+  font: 400 clamp(32px, 3vw, 48px)/1.1 var(--display);
+  text-transform: uppercase;
+}
+.print-form h2 b {
+  color: var(--blue);
+}
+.print-form label {
+  display: block;
+  margin-top: 22px;
+  font-size: 14px;
+  color: #c2c6d0;
+}
+.print-form input {
+  display: block;
+  width: 100%;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  background: none;
+  padding: 6px 0 9px;
+  color: white;
+  margin-top: 5px;
+  border-bottom: 1px solid #ffffff60;
+}
+.print-form p {
+  font:
+    400 13px/1.45 Inter,
+    sans-serif;
+  letter-spacing: -0.01em;
+  color: #b8bbc4;
+  margin: 18px 0;
+}
+.print-open {
+  background: var(--fg);
+  color: var(--bg);
+  padding: 14px 24px;
+  width: max-content;
+  max-width: 100%;
+}
+.print-open:hover {
+  background: #c5d3ff;
+}
+@media (max-width: 700px) {
+  .editing {
+    display: block;
+    padding: 0 4px 6px;
+    width: min(390px, calc(100vw - 62px));
+  }
+  .print-preview {
+    width: min(74%, 27svh);
+    margin: 12px auto 20px;
+  }
+  .print-form h2 {
+    font-size: clamp(23px, 6.2vw, 30px);
+  }
+  .print-form label {
+    margin-top: 13px;
+  }
+  .print-form p {
+    margin-block: 12px;
+  }
+  .editor-head {
+    margin-right: 40px;
+  }
+}
+.print-form input:focus-visible {
+  outline-offset: 2px;
+}
+.share-print {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 10px;
+  min-height: 46px;
+  font-weight: 550;
+  font-size: 15px;
+}
+@media (max-width: 370px) {
+  .card-face .between {
+    gap: 9px;
+    padding-left: 2%;
+  }
+  .card-face .label {
+    font-size: 10px;
+  }
+  .card-face .mark {
+    width: 44px;
+  }
+}

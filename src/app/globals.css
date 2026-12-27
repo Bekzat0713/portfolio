@@ -1,0 +1,245 @@
+@import 'tailwindcss' source('../');
+@import '@fontsource/anton/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import './hero.css';
+@import './sections.css';
+@import './meeting.css';
+@import './edition.css';
+
+@font-face {
+  font-family: Inter;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --bg: #08090b;
+  --panel: #101216;
+  --graphite: #191c22;
+  --fg: #f3f2ee;
+  --muted: #a4a7ae;
+  --blue: #315cff;
+  --bright: #164bff;
+  --line: rgba(255, 255, 255, 0.18);
+  --display: 'Anton', Impact, sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --bar: clamp(76px, 7vw, 122px);
+  --gutter: 5vw;
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--bar);
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: Inter, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.shell {
+  width: calc(100% - 2 * var(--gutter));
+  max-width: 1800px;
+  margin-inline: auto;
+  position: relative;
+}
+.between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.label {
+  font: 400 clamp(11px, 0.84vw, 15px)/1.5 var(--mono);
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+}
+a,
+button,
+summary,
+input {
+  touch-action: manipulation;
+}
+button,
+summary {
+  cursor: pointer;
+}
+svg {
+  flex: none;
+}
+a,
+button {
+  transition:
+    color 0.25s,
+    background-color 0.25s,
+    border-color 0.25s;
+}
+:focus-visible {
+  outline: 2px solid #7997ff;
+  outline-offset: 5px;
+}
+main:focus {
+  outline: none;
+}
+.skip {
+  position: fixed;
+  z-index: 35;
+  left: 1rem;
+  top: -100px;
+  background: var(--fg);
+  color: var(--bg);
+  padding: 14px;
+}
+.skip:focus {
+  top: 1rem;
+}
+::selection {
+  background: var(--blue);
+  color: white;
+}
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  transition:
+    background 0.35s,
+    box-shadow 0.35s;
+}
+header .shell {
+  height: var(--bar);
+  font-size: clamp(14px, 1.06vw, 19px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+header.fixed-bg,
+header.is-open {
+  background: #08090b;
+  box-shadow: 0 1px var(--line);
+}
+.brand {
+  font:
+    850 clamp(32px, 2.65vw, 50px)/1 Inter,
+    sans-serif;
+  letter-spacing: -0.095em;
+}
+.mark {
+  width: clamp(61px, 5.1vw, 96px);
+  display: block;
+  height: auto;
+}
+.brand:hover .mark {
+  --period: #82acff;
+}
+.brand span,
+.connect svg,
+.intro b,
+.strip svg {
+  color: var(--blue);
+}
+nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: min(3.4vw, 64px);
+}
+nav a,
+.connect {
+  position: relative;
+  padding-block: 12px;
+}
+nav a:after,
+.connect:after {
+  content: '';
+  position: absolute;
+  bottom: 6px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease);
+}
+nav a:is(:hover, [aria-current]):after,
+.connect:hover:after {
+  transform: scaleX(1);
+}
+.connect {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.connect svg {
+  stroke-width: 2.4;
+  transition: transform 0.3s;
+}
+.connect:hover svg,
+.project-link:hover .project-title svg {
+  transform: translate(2px, -2px);
+}
+.nav-toggle {
+  display: none;
+}
+@media (max-width: 760px) {
+  :root {
+    --bar: 70px;
+    --gutter: 6vw;
+  }
+  header .shell {
+    gap: 16px;
+  }
+  nav {
+    display: none;
+    top: 100%;
+    width: 100vw;
+    background: var(--bg);
+    padding: 16px var(--gutter) 30px;
+    box-shadow: 0 24px 30px #0006;
+    max-height: calc(100dvh - var(--bar));
+    overflow: auto;
+  }
+  .is-open nav {
+    display: grid;
+    gap: 0;
+  }
+  nav a {
+    font: 400 2.8rem/1.2 var(--display);
+    text-transform: uppercase;
+    border-top: 1px solid var(--line);
+  }
+  .nav-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    order: 3;
+    margin-right: -10px;
+  }
+  .connect {
+    margin-left: auto;
+    font-size: 13px;
+    gap: 4px;
+  }
+}
+@view-transition {
+  navigation: auto;
+}
+::view-transition-group(*) {
+  animation-duration: 0.47s;
+  animation-timing-function: var(--ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*) {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .intro {
+    display: none !important;
+  }
+}
