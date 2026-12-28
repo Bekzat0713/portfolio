@@ -193,6 +193,9 @@ test('inspect a frozen strip and export the exact frame without guides', async (
   const canvas = page.locator('.poster canvas')
   const pixels = () => canvas.evaluate((el) => (el as HTMLCanvasElement).toDataURL())
   await expect(page.locator('.strip-guides')).toBeVisible()
+  // Entering through Type Echo starts playback before the inspector freezes it.
+  await page.locator('#phase').press('Home')
+  await expect(page.locator('#phase')).toHaveValue('0')
   const save = page.getByRole('button', { name: 'Save poster as PNG' })
   await expect(save).toBeEnabled()
   const initial = await pixels()

@@ -26,8 +26,8 @@ export function atlas() {
 // excerpts fill the margins and fall away as the line spacing opens up.
 export function compose(cols: number, x: number, y: number) {
   const rows = Math.ceil((cols * 1.25) / step)
-  const center = Math.floor(x * cols),
-    horizon = Math.floor((y * cols * 1.25) / step)
+  const center = Math.max(21, Math.min(cols - 21, Math.floor(x * cols))),
+    horizon = Math.max(4, Math.min(rows - 5, Math.floor((y * cols * 1.25) / step)))
   const data: number[] = []
   for (let row = 0; row < rows; row++) {
     const index = row - horizon + 4

@@ -30,7 +30,11 @@ export function session(host: HTMLElement, input: Input, update: Update, close: 
   const live = surface(480, 600, true)
   live.translate(480, 0)
   live.scale(-1, 1)
-  const stopTracks = (source: MediaStream) => source.getTracks().forEach((t) => t.stop())
+  const stopTracks = (source: MediaStream) =>
+    source.getTracks().forEach((t) => {
+      t.onended = null
+      t.stop()
+    })
   function stop() {
     cameraPending = false
     cancelAnimationFrame(raf)
