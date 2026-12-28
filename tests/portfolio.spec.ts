@@ -113,6 +113,21 @@ test('carousel, case navigation and project filters', async ({ page }) => {
   await expect(page.locator('.work-link')).toHaveCount(8)
 })
 
+test('skill ticker moves, follows open categories and can be paused', async ({ page }) => {
+  await page.goto('/?capture=1')
+  const ticker = page.locator('.ticker')
+  const python = ticker.getByText('Python', { exact: true }).first()
+  await expect(python).toHaveAttribute('data-active', 'false')
+  await page.locator('summary', { hasText: 'Data and analytics' }).click()
+  await expect(python).toHaveAttribute('data-active', 'true')
+  const track = ticker.locator('.ticker-track').first()
+  const position = () => track.evaluate((el) => getComputedStyle(el).transform)
+  const before = await position()
+  await expect.poll(position).not.toBe(before)
+  await ticker.getByRole('button', { name: 'Pause skills' }).click()
+  await expect(track).toHaveCSS('animation-play-state', 'paused')
+  await expect(ticker.getByRole('button', { name: 'Play skills' })).toBeVisible()
+})
 test('mobile menu, swipe, timeline and toolkit', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -135,8 +150,17 @@ test('mobile menu, swipe, timeline and toolkit', async ({ page }) => {
   await expect(page.locator('#about')).toBeInViewport()
   await page.getByRole('link', { name: /Jump to Malaysia/ }).click()
   await expect(page.locator('#chapter-02')).toBeInViewport()
+  await expect(
+    page.locator('#chapter-03').getByRole('link', { name: 'Read the case study' }),
+  ).toHaveAttribute('href', '/work/kazyouthdiplomacy')
   await page.locator('summary').last().click()
-  await expect(page.getByText('Motion Design', { exact: true })).toBeVisible()
+  await expect(page.locator('.toolkit').getByText('Motion Design', { exact: true })).toBeVisible()
+  const ticker = page.locator('.ticker')
+  await expect(ticker.getByText('Motion Design', { exact: true }).first()).toHaveAttribute(
+    'data-active',
+    'true',
+  )
+  await expect(ticker.locator('.ticker-track').first()).toHaveCSS('animation-name', 'none')
   await page.getByText('Let’s connect').click()
   await expect(page.getByRole('dialog')).toBeVisible()
   await expect(page.locator('.card-face canvas')).toBeVisible()

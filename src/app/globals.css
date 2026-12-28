@@ -6,6 +6,7 @@
 @import './meeting.css';
 @import './edition.css';
 @import './code-lab.css';
+@import './ticker.css';
 
 @font-face {
   font-family: Inter;

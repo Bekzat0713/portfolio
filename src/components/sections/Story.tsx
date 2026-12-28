@@ -1,8 +1,7 @@
 import { Trace } from '../layout/Trace'
-import { ArrowUpRight, Plus } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { education } from '@/content/education'
 import { experiences } from '@/content/experience'
-import { toolkit } from '@/content/toolkit'
 import { profile } from '@/content/profile'
 import { events } from '@/content/events'
 import { asset } from '@/lib/assets'
@@ -57,31 +56,6 @@ export function Education() {
           </div>
         </div>
       ))}
-    </section>
-  )
-}
-
-export function Toolkit() {
-  return (
-    <section className="shell section grid12 toolkit">
-      <h2 className="display">
-        Tools I<br /> work with<b>.</b>
-      </h2>
-      <div>
-        {Object.entries(toolkit).map(([title, list], i) => (
-          <details key={title} open={i === 0}>
-            <summary className="between">
-              {title}
-              <Plus />
-            </summary>
-            <ul>
-              {list.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-          </details>
-        ))}
-      </div>
     </section>
   )
 }
