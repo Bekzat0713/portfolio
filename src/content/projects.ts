@@ -20,6 +20,10 @@ const entries: Project[] = [
     ],
     implementation:
       'The assistant uses the OpenAI API with function calling. The model requests data from the platform, the server runs the search and returns the results, and the model answers using them.',
+    challenges: [
+      'Safari on iPhone kept crashing on the internship pages. The first fix removed blur, fixed glow layers and endless animations on small screens, but it was not enough. The second fix turned off card animations and transforms on iOS and removed the service worker logic that reloaded open pages after an update.',
+      'The hosting server has a temporary disk, so uploaded images and podcasts would be lost after a restart. I stored them in PostgreSQL instead. Audio inside the API response was too heavy, so it moved to a separate endpoint with HTTP range requests. The page loads without it, and the listener can skip through the recording.',
+    ],
     technologies: ['Node.js', 'Express', 'PostgreSQL', 'JavaScript', 'OpenAI API'],
     liveUrl: 'https://kazyouthdiplomacy.com',
     coverImage: '/images/projects/kazyouthdiplomacy/main.webp',

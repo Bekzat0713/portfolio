@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import { ChapterPrint } from './ChapterPrint'
+import { ChapterStory } from './ChapterStory'
 import { journey } from '@/content/experience'
 const num = (n: number) => String(n + 1).padStart(2, '0')
 
@@ -29,7 +30,7 @@ export function Journey() {
         </h2>
         <ChapterPrint index={active} />
         <div className="chapters flex gap-2">
-          {journey.map(([title], i) => (
+          {journey.map(({ title }, i) => (
             <a
               key={title}
               href={'#chapter-' + num(i)}
@@ -42,13 +43,14 @@ export function Journey() {
         </div>
       </div>
       <ol ref={list}>
-        {journey.map(([title, body], i) => (
+        {journey.map(({ title, body, story }, i) => (
           <li key={title} className={active === i ? 'current' : ''} id={'chapter-' + num(i)}>
             <span aria-hidden="true">{num(i)}</span>
             <ChapterPrint index={i} mini />
             <div>
               <h3>{title}</h3>
               <p>{body}</p>
+              {story && <ChapterStory story={story} />}
             </div>
           </li>
         ))}

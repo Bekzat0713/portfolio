@@ -76,3 +76,16 @@ export interface Experiment {
   repositoryUrl?: string
   lessons?: string[]
 }
+
+export interface ChapterStoryContent {
+  stats: { value: string; label: string }[]
+  heading: string
+  problems: { title: string; problem: string; fix: string }[]
+  href: string
+  linkLabel: string
+}
+export interface JourneyChapter {
+  title: string
+  body: string
+  story?: ChapterStoryContent
+}
